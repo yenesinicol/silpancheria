@@ -1,6 +1,6 @@
-import { LogIn, UtensilsCrossed } from 'lucide-react';
+import { Database, LogIn, UtensilsCrossed } from 'lucide-react';
 import { Navigate } from 'react-router-dom';
-import { firebaseConfigValida } from '../firebase';
+import { firebaseConfigValida, modoRespaldoLocal } from '../firebase';
 import { useAuth } from '../hooks/useAuth';
 import { ROLES } from '../utils/estados';
 
@@ -27,9 +27,9 @@ export function Login() {
 
         {!firebaseConfigValida && (
           <div className="alerta-ambar" role="alert">
-            <strong>Falta configurar Firebase:</strong> completa las variables{' '}
-            <code>VITE_FIREBASE_*</code> en <code>.env.local</code> con tu proyecto de
-            Firebase antes de iniciar sesión.
+            <strong>Modo respaldo local activo:</strong> no se detectaron variables{' '}
+            <code>VITE_FIREBASE_*</code>. Puedes ingresar localmente para ver el catálogo
+            y probar la aplicación sin conexión a Firebase.
           </div>
         )}
 
@@ -43,15 +43,20 @@ export function Login() {
           type="button"
           className="btn btn-primario btn-ancho"
           onClick={login}
-          disabled={!firebaseConfigValida || cargando}
+          disabled={cargando}
         >
-          <LogIn size={18} />
-          <span>Iniciar sesión con Google</span>
+          {modoRespaldoLocal ? <Database size={18} /> : <LogIn size={18} />}
+          <span>
+            {modoRespaldoLocal
+              ? 'Entrar en Modo Respaldo Local'
+              : 'Iniciar sesión con Google'}
+          </span>
         </button>
 
         <p className="texto-nota">
-          La primera visita e inicio de sesión requieren conexión a internet. Una vez
-          autorizado tu rol, la aplicación funciona también sin conexión.
+          {modoRespaldoLocal
+            ? 'Catálogo oficial de 5 productos y 13 insumos cargado localmente.'
+            : 'La primera visita e inicio de sesión requieren conexión a internet. Una vez autorizado tu rol, la aplicación funciona también sin conexión.'}
         </p>
       </div>
     </div>

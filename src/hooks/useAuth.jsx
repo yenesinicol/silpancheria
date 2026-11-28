@@ -1,19 +1,29 @@
 import { onAuthStateChanged } from 'firebase/auth';
 import { doc, onSnapshot } from 'firebase/firestore';
 import { createContext, useContext, useEffect, useState } from 'react';
-import { auth, db, firebaseConfigValida } from '../firebase';
+import { auth, db, firebaseError, modoRespaldoLocal } from '../firebase';
 import { asegurarDocumentoUsuario, cerrarSesion, iniciarSesionGoogle } from '../services/auth';
 
 const AuthContext = createContext(null);
 
+const USUARIO_LOCAL_DEFAULT = {
+  uid: 'local-admin',
+  email: 'respaldo@elvalle.local',
+  displayName: 'Modo Respaldo Local',
+};
+
 export function AuthProvider({ children }) {
-  const [usuario, setUsuario] = useState(null);
-  const [perfil, setPerfil] = useState(null);
-  const [cargando, setCargando] = useState(true);
-  const [errorAuth, setErrorAuth] = useState('');
+  const [usuario, setUsuario] = useState(
+    modoRespaldoLocal ? USUARIO_LOCAL_DEFAULT : null,
+  );
+  const [perfil, setPerfil] = useState(
+    modoRespaldoLocal ? { nombre: 'Modo Respaldo Local', rol: 'admin' } : null,
+  );
+  const [cargando, setCargando] = useState(!modoRespaldoLocal);
+  const [errorAuth, setErrorAuth] = useState(firebaseError || '');
 
   useEffect(() => {
-    if (!firebaseConfigValida) {
+    if (modoRespaldoLocal || !auth || !db) {
       setCargando(false);
       return;
     }
@@ -59,6 +69,11 @@ export function AuthProvider({ children }) {
   }, []);
 
   const login = async () => {
+    if (modoRespaldoLocal) {
+      setUsuario(USUARIO_LOCAL_DEFAULT);
+      setPerfil({ nombre: 'Modo Respaldo Local', rol: 'admin' });
+      return;
+    }
     setErrorAuth('');
     try {
       await iniciarSesionGoogle();
@@ -67,7 +82,18 @@ export function AuthProvider({ children }) {
     }
   };
 
+  const cambiarRolLocal = (nuevoRol) => {
+    if (!modoRespaldoLocal) return;
+    setUsuario({ ...USUARIO_LOCAL_DEFAULT, uid: `local-${nuevoRol}` });
+    setPerfil({ nombre: 'Modo Respaldo Local', rol: nuevoRol });
+  };
+
   const logout = async () => {
+    if (modoRespaldoLocal) {
+      setUsuario(null);
+      setPerfil(null);
+      return;
+    }
     await cerrarSesion();
   };
 
@@ -81,8 +107,10 @@ export function AuthProvider({ children }) {
         rol,
         cargando,
         errorAuth,
+        modoRespaldoLocal,
         login,
         logout,
+        cambiarRolLocal,
       }}
     >
       {children}

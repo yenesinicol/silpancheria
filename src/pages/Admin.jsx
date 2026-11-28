@@ -5,6 +5,7 @@ import {
   INSUMOS_INICIALES,
   PRODUCTOS_INICIALES,
 } from '../data/datosIniciales';
+import { modoRespaldoLocal } from '../firebase';
 import {
   inicializarDatosSiVacio,
   reiniciarDemoCompleta,
@@ -23,6 +24,10 @@ export function Admin() {
   const insumosMap = Object.fromEntries(INSUMOS_INICIALES.map((i) => [i.id, i]));
 
   const manejarInicializar = async () => {
+    if (modoRespaldoLocal) {
+      setMensaje('Modo respaldo local: el catálogo oficial ya está cargado en memoria.');
+      return;
+    }
     setOcupado(true);
     setMensaje('');
     try {
@@ -44,6 +49,10 @@ export function Admin() {
       '¿Reiniciar la demo al estado inicial oficial? Se eliminarán los pedidos en vivo, precios históricos nuevos y recomendaciones de IA.',
     );
     if (!confirmado) return;
+    if (modoRespaldoLocal) {
+      setMensaje('Demo reiniciada en modo respaldo local.');
+      return;
+    }
     setOcupado(true);
     setMensaje('');
     try {
@@ -58,6 +67,14 @@ export function Admin() {
 
   return (
     <Layout titulo="Administración">
+      {modoRespaldoLocal && (
+        <div className="alerta-ambar" role="status">
+          <strong>Modo respaldo local:</strong> faltan las variables{' '}
+          <code>VITE_FIREBASE_*</code> en el entorno. Mostrando el catálogo oficial y
+          el inventario inicial sin conexión a Firestore.
+        </div>
+      )}
+
       <div className="acciones-barra">
         <button
           type="button"

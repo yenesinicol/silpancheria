@@ -24,41 +24,64 @@ export const firebaseConfigValida = Boolean(
     !String(firebaseConfig.apiKey).startsWith('REEMPLAZAR'),
 );
 
-export const app = initializeApp(firebaseConfig);
+let app = null;
+let auth = null;
+let googleProvider = null;
+let db = null;
+let appCheck = null;
+let ai = null;
+let firebaseError = '';
+let modoRespaldoLocal = !firebaseConfigValida;
 
-export const auth = getAuth(app);
-export const googleProvider = new GoogleAuthProvider();
-
-export const db = initializeFirestore(app, {
-  localCache: persistentLocalCache({
-    tabManager: persistentMultipleTabManager(),
-  }),
-});
-
-/**
- * Configura Firebase App Check (incluido token de depuración local para desarrollo).
- */
-export let appCheck = null;
-const debugToken = import.meta.env.VITE_FIREBASE_APPCHECK_DEBUG_TOKEN;
-const recaptchaSiteKey = import.meta.env.VITE_FIREBASE_RECAPTCHA_SITE_KEY;
-
-if (typeof window !== 'undefined') {
-  if (debugToken) {
-    self.FIREBASE_APPCHECK_DEBUG_TOKEN = debugToken === 'true' ? true : debugToken;
-  }
-  if (
-    recaptchaSiteKey &&
-    !String(recaptchaSiteKey).startsWith('REEMPLAZAR') &&
-    firebaseConfigValida
-  ) {
-    appCheck = initializeAppCheck(app, {
-      provider: new ReCaptchaV3Provider(recaptchaSiteKey),
-      isTokenAutoRefreshEnabled: true,
+if (firebaseConfigValida) {
+  try {
+    app = initializeApp(firebaseConfig);
+    auth = getAuth(app);
+    googleProvider = new GoogleAuthProvider();
+    db = initializeFirestore(app, {
+      localCache: persistentLocalCache({
+        tabManager: persistentMultipleTabManager(),
+      }),
     });
+
+    const debugToken = import.meta.env.VITE_FIREBASE_APPCHECK_DEBUG_TOKEN;
+    const recaptchaSiteKey = import.meta.env.VITE_FIREBASE_RECAPTCHA_SITE_KEY;
+
+    if (typeof window !== 'undefined') {
+      if (debugToken) {
+        self.FIREBASE_APPCHECK_DEBUG_TOKEN = debugToken === 'true' ? true : debugToken;
+      }
+      if (
+        recaptchaSiteKey &&
+        !String(recaptchaSiteKey).startsWith('REEMPLAZAR')
+      ) {
+        appCheck = initializeAppCheck(app, {
+          provider: new ReCaptchaV3Provider(recaptchaSiteKey),
+          isTokenAutoRefreshEnabled: true,
+        });
+      }
+    }
+
+    ai = getAI(app, { backend: new GoogleAIBackend() });
+  } catch (err) {
+    firebaseError = err?.message || 'Error al inicializar Firebase.';
+    modoRespaldoLocal = true;
+    app = null;
+    auth = null;
+    googleProvider = null;
+    db = null;
+    appCheck = null;
+    ai = null;
   }
 }
 
-/**
- * Firebase AI Logic usando Gemini Developer API (Plan Spark compatible).
- */
-export const ai = getAI(app, { backend: new GoogleAIBackend() });
+export {
+  ai,
+  app,
+  appCheck,
+  auth,
+  db,
+  firebaseError,
+  googleProvider,
+  modoRespaldoLocal,
+};
