@@ -49,25 +49,33 @@ if (firebaseConfigValida) {
       }),
     });
 
-    const debugToken = import.meta.env.VITE_FIREBASE_APPCHECK_DEBUG_TOKEN;
-    const recaptchaSiteKey = import.meta.env.VITE_FIREBASE_RECAPTCHA_SITE_KEY;
+    try {
+      const debugToken = limpiarEnv(import.meta.env.VITE_FIREBASE_APPCHECK_DEBUG_TOKEN);
+      const recaptchaSiteKey = limpiarEnv(import.meta.env.VITE_FIREBASE_RECAPTCHA_SITE_KEY);
 
-    if (typeof window !== 'undefined') {
-      if (debugToken) {
-        self.FIREBASE_APPCHECK_DEBUG_TOKEN = debugToken === 'true' ? true : debugToken;
+      if (typeof window !== 'undefined') {
+        if (debugToken) {
+          self.FIREBASE_APPCHECK_DEBUG_TOKEN = debugToken === 'true' ? true : debugToken;
+        }
+        if (
+          recaptchaSiteKey &&
+          !String(recaptchaSiteKey).startsWith('REEMPLAZAR')
+        ) {
+          appCheck = initializeAppCheck(app, {
+            provider: new ReCaptchaV3Provider(recaptchaSiteKey),
+            isTokenAutoRefreshEnabled: true,
+          });
+        }
       }
-      if (
-        recaptchaSiteKey &&
-        !String(recaptchaSiteKey).startsWith('REEMPLAZAR')
-      ) {
-        appCheck = initializeAppCheck(app, {
-          provider: new ReCaptchaV3Provider(recaptchaSiteKey),
-          isTokenAutoRefreshEnabled: true,
-        });
-      }
+    } catch {
+      appCheck = null;
     }
 
-    ai = getAI(app, { backend: new GoogleAIBackend() });
+    try {
+      ai = getAI(app, { backend: new GoogleAIBackend() });
+    } catch {
+      ai = null;
+    }
   } catch (err) {
     firebaseError = err?.message || 'Error al inicializar Firebase.';
     modoRespaldoLocal = true;
