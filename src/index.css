@@ -492,3 +492,480 @@ code {
     display: none;
   }
 }
+
+
+/* --- Estilos Fase 2: KPIs, Tabs, POS Mesero, Comandas Cocina/Barra e IA --- */
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.kpi-card {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 0.9rem;
+  padding: 0.95rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.kpi-etiqueta {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--texto-suave);
+  font-weight: 700;
+}
+
+.kpi-valor {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--primario-oscuro);
+}
+
+.kpi-sub {
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+}
+
+.cabecera-seccion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
+}
+
+.cabecera-seccion h2 {
+  margin: 0;
+}
+
+.titulo-con-icono {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.grid-dos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.pos-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.productos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 0.85rem;
+}
+
+.producto-card {
+  border: 1px solid var(--borde);
+  border-radius: 0.85rem;
+  padding: 0.9rem;
+  background: var(--fondo);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.producto-seleccionado {
+  border-color: var(--primario);
+  background: var(--superficie-suave);
+}
+
+.producto-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.producto-precio {
+  font-size: 0.95rem;
+  color: var(--primario);
+}
+
+.producto-nombre {
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.producto-controles {
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+.qty-selector {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.carrito-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.carrito-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.65rem;
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+  font-size: 0.84rem;
+}
+
+.carrito-der {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.total-caja {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 0.95rem;
+  border-radius: 0.75rem;
+  background: var(--primario-oscuro);
+  color: #ffffff;
+  font-size: 1rem;
+}
+
+.comandas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.comanda-card {
+  border: 2px solid var(--borde);
+  border-radius: 0.95rem;
+  padding: 1rem;
+  background: var(--superficie);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.comanda-semaforo-verde {
+  border-color: #a7d7bc;
+}
+
+.comanda-semaforo-ambar {
+  border-color: #f59e0b;
+  background: #fffbeb;
+}
+
+.comanda-semaforo-rojo {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+
+.comanda-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.comanda-cabecera > div {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.comanda-codigo {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.comanda-modalidad {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.comanda-estado-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.comanda-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.92rem;
+}
+
+.comanda-items li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.comanda-qty {
+  font-weight: 800;
+  color: var(--primario);
+  min-width: 1.6rem;
+}
+
+.comanda-notas {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 0.6rem;
+  background: var(--ambar-fondo);
+  color: var(--ambar-texto);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.comanda-acciones {
+  margin-top: auto;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.comanda-listo-pie {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.reloj-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.reloj-verde {
+  background: var(--verde-fondo);
+  color: var(--verde-texto);
+}
+
+.reloj-ambar {
+  background: var(--ambar-fondo);
+  color: var(--ambar-texto);
+}
+
+.reloj-rojo {
+  background: var(--rojo-fondo);
+  color: var(--rojo-texto);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.badge-verde {
+  background: var(--verde-fondo);
+  color: var(--verde-texto);
+}
+
+.badge-ambar {
+  background: var(--ambar-fondo);
+  color: var(--ambar-texto);
+}
+
+.badge-rojo {
+  background: var(--rojo-fondo);
+  color: var(--rojo-texto);
+}
+
+.badge-neutro {
+  background: var(--superficie-suave);
+  color: var(--texto);
+}
+
+.tabs-barra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 0.95rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--borde);
+  background: var(--superficie);
+  color: var(--texto-suave);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab-activo {
+  background: var(--primario-oscuro);
+  color: var(--acento);
+  border-color: var(--primario-oscuro);
+}
+
+.chips-fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chip-btn {
+  border: 1px solid var(--borde);
+  background: var(--superficie);
+  color: var(--texto);
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip-activo {
+  background: var(--primario);
+  color: #ffffff;
+  border-color: var(--primario);
+}
+
+.form-pila {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.grupo-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.campo-etiqueta {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--texto-suave);
+}
+
+.input {
+  width: 100%;
+  border: 1px solid var(--borde);
+  border-radius: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.85rem;
+  font-family: inherit;
+  background: #ffffff;
+  color: var(--texto);
+}
+
+.input-sm {
+  width: 96px;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.82rem;
+}
+
+.fila-inline {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.check-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.acciones-fila {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.texto-mini {
+  font-size: 0.74rem;
+  color: var(--texto-suave);
+}
+
+.estado-vacio-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.9rem 1rem;
+  border-radius: 0.8rem;
+  background: var(--superficie-suave);
+  border: 1px dashed var(--borde);
+  font-size: 0.84rem;
+}
+
+.ia-resultado {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--borde);
+}
+
+.ia-resultado-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 1024px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-dos,
+  .pos-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}

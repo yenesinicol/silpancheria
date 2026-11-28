@@ -1,9 +1,12 @@
 /**
  * Redondeo mitad hacia arriba (half-up) únicamente al mostrar valores numéricos.
+ * Se suma un pequeño epsilon para evitar errores binarios como 10.424999999999999.
  */
 export function redondearMitadArriba(valor, decimales = 2) {
+  const num = Number(valor) || 0;
   const factor = 10 ** decimales;
-  return Math.round((Number(valor) + Number.EPSILON) * factor) / factor;
+  const signo = num < 0 ? -1 : 1;
+  return (signo * Math.round(Math.abs(num) * factor + 1e-9)) / factor;
 }
 
 export function formatearBs(valor) {
@@ -18,7 +21,7 @@ export function formatearNumero(valor, decimales = 2) {
 
 /**
  * Calcula el costo exacto de un producto sumando cada ingrediente sin redondear
- * los intermedios hasta el final, o según los costos unitarios vigentes.
+ * intermedios (redondeo solo al mostrar). No incluye envase.
  */
 export function calcularCostoProducto(producto, insumosMap) {
   if (!producto?.receta) return 0;
@@ -39,4 +42,27 @@ export function calcularMargen(precioVenta, costo) {
 
 export function formatearMargen(precioVenta, costo) {
   return `${redondearMitadArriba(calcularMargen(precioVenta, costo), 1).toFixed(1)}%`;
+}
+
+/**
+ * Calcula el consumo total de insumos para un arreglo de items y modalidad paraLlevar.
+ * Regla: Para llevar descuenta 1 envase (INS-13) por cada plato (estación cocina);
+ * las bebidas no consumen envase.
+ */
+export function calcularConsumoInsumos(items, paraLlevar, productosMap) {
+  const consumo = {};
+  for (const item of items) {
+    const prod = productosMap[item.productoId];
+    if (!prod?.receta) continue;
+    const qty = Number(item.cantidad) || 0;
+    if (qty <= 0) continue;
+
+    for (const [insId, cantPorUnidad] of Object.entries(prod.receta)) {
+      consumo[insId] = (consumo[insId] || 0) + Number(cantPorUnidad) * qty;
+    }
+    if (paraLlevar && prod.estacion === 'cocina') {
+      consumo['INS-13'] = (consumo['INS-13'] || 0) + qty;
+    }
+  }
+  return consumo;
 }
